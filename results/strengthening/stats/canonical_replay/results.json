@@ -1,0 +1,73 @@
+{
+  "scores": {
+    "te": {
+      "full": {
+        "macro_WER": {
+          "adaptive": 21.23352114874009,
+          "whole": 22.431480828612706,
+          "delta": -1.1979596798726178
+        },
+        "macro_CER": {
+          "adaptive": 5.701082091767934,
+          "whole": 5.866598782128144,
+          "delta": -0.1655166903602101
+        },
+        "micro_WER": {
+          "adaptive": 20.363975486277646,
+          "whole": 21.559285904609645,
+          "delta": -1.1953104183319994
+        },
+        "micro_CER": {
+          "adaptive": 5.28000091270543,
+          "whole": 5.467866113719293,
+          "delta": -0.18786520101386373
+        }
+      },
+      "original_global_SDI_and_denominators_exact": true,
+      "original_per_language_wE_cE_exact_from_full_precision_rates_and_frozen_denominators": true,
+      "verified_prompt_sensitivity": {
+        "rows": 9109,
+        "clusters": 350,
+        "draws": 5000,
+        "seed": 20261129,
+        "stratify_by_language": false,
+        "WER_delta": -1.191271429222057,
+        "CER_delta": -0.15907573870250788,
+        "WER95": [
+          -1.3185969243557256,
+          -1.065715502284961
+        ],
+        "CER95": [
+          -0.21110857270669456,
+          -0.10731527474752263
+        ]
+      }
+    },
+    "kb": {
+      "full": {
+        "macro_WER": {
+          "adaptive": 36.136156747668146,
+          "whole": 37.04821883572005,
+          "delta": -0.9120620880519041
+        },
+        "macro_CER": {
+          "adaptive": 7.183733685533107,
+          "whole": 7.263723212943854,
+          "delta": -0.07998952741074739
+        },
+        "micro_WER": {
+          "adaptive": 36.681411822934386,
+          "whole": 37.643455934667614,
+          "delta": -0.9620441117332277
+        },
+        "micro_CER": {
+          "adaptive": 7.335133581373506,
+          "whole": 7.4310838329898825,
+          "delta": -0.09595025161637682
+        }
+      },
+      "original_global_SDI_and_denominators_exact": true,
+      "original_per_language_wE_cE_exact_from_full_precision_rates_and_frozen_denominators": true
+    }
+  }
+}

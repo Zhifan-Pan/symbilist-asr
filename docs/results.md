@@ -1,22 +1,15 @@
-# Results index
+# Reported results
 
-The files below contain stored aggregate results from the experiments reported in the paper. Consult the corresponding table captions for populations, units, baselines and uncertainty. Lower WER and CER mean fewer edits relative to the reference under the stated normalization.
+Differences are method minus the named comparator in percentage points; lower WER or CER is better. Macro rates give each language equal weight. See the [paper](../paper/main.pdf) for the full scope, uncertainty and controls.
 
-| Current paper | Source |
+| Display | Evidence and interpretation |
 |---|---|
-| Table I: two-recognizer FLEURS-12 and Kathbath test results | [Table generator](../scripts/table_iii.py); [file, JSON key and full-precision rate for each cell](table_iii_sources.json) |
-| Table II: Common Voice 26 and matched three-recognizer fusion | [Table generator](../scripts/render_table_iv.py); [matched comparisons](../results/solid_enhancement_checks.json) |
-| Table III: ablations and noise stress test | [Table generator](../scripts/render_table_v.py); [noise conditions](../results/cscwd_noise_robustness_1200.json) |
-| Figure 2: language differences, latency and deferral | [Figure generator](../scripts/generate_figures.py); [per-language effects](../results/asr_rigor_upgrade.json), [deferral](../results/p1_symbilist_crc.json) and [cascade](../results/cscwd_cascade_and_q17_ablation.json) |
+| Table I: two-source comparison | [Fixed fit and matched three-fit scores](../results/v2_fleurs_kathbath_master.json); [segmental baseline](../results/strengthening/experiments/segmental/); [paired segmental contrasts](../results/strengthening/stats/segmental_contrasts.json). Both full official scopes contribute to point estimates. The FLEURS prompt analysis is restricted to 9,109 recordings with 350 verified prompts; the 562 others are not omitted from the full results. Two WER contrasts have 97.5% marginal intervals (Bonferroni family of two). |
+| Table II: CV26-7 | [Target-adapted macro, per-language and speaker-cluster summaries](../results/v2_cv26_master.json); [zero-shot comparison](../results/cv26_7unseen_strict.json). The adapted results average three five-fold evaluations of the same 1,750 clips. Repeats stay together in resampling; 266 unresolved speaker IDs are singleton groups. Neither corresponding CER interval excludes zero. |
+| Table III: three sources | [Rule-specific results](../results/solid_enhancement_checks.json); [first-view containment and minority choices](quorum_mechanism.json). Hard locking gives lower Kathbath CER than selectable quorum. The third source is an additional input budget. |
+| Table IV: ablations | [Fixed versus adaptive across matched fits](../results/strengthening/experiments/fixed_l3/fixed_l3_scores.json); [module controls](../results/v2_fleurs_kathbath_master.json). The three-fit sample SD describes training variation, not a confidence interval over new recordings. |
+| Figure 1 | [Released vector](../manuscript/figures/symbilist_overview.pdf), [SVG](../manuscript/figures/symbilist_overview.svg), [caption](fig1_caption.txt). Panel (b) is a single FLEURS development example for strict agreement. |
+| Figure 2 and mechanism | [Figure generator](../scripts/generate_figures.py); [whitespace-veto development comparison](../results/strengthening/experiments/split_guard/results.json); [isolated calibration](../results/strengthening/experiments/calibration/official_summaries.json). FLEURS recording harm fell from 10.94% to 4.66%; the policy gave back 0.181 WER points versus ungated Phrase. |
+| Independent-source eligibility | [Aggregate identity audit](../results/strengthening/qualification.json). All 10,096 candidate Polish recordings had previously been evaluated. No new Polish performance was read. |
 
-[Word errors by whole-list membership](novel_vs_whole.json) distinguish the fixed and bidirectional whole-list comparators. The [seed record](seeds.json) distinguishes development partitions from the frozen test predictions. The public CPU analysis and CER regression summaries retain their aggregate metrics; the per-record qualitative examples and top-ten transcript list are omitted.
-
-| Setting or analysis | Files |
-|---|---|
-| FLEURS-12 and Kathbath validation: ranking, anchor orientation, deferral and ablations | [Baselines](../results/stage1_baselines_and_ablations.json), [anchor controls](../results/stage1_direction_a.json), [ranking and deferral](../results/stage1_direction_b.json), [SymBiList](../results/stage1_symbilist.json) |
-| Earlier language and support analyses | [Language summaries](../results/fleurs_per_lang_summary.json), [complete-transcript oracle summaries](../results/current_support_oracles.json) |
-| Kathbath clean/testunk | [Fixed-model readout](../results/testunk_postlock_symbilist.json), [matched table controls](../results/testunk_complete_table3.json) |
-| Common Voice 26: two recognizer architectures | [Zero-shot and grouped development protocols](../results/stage2_cv26_cross_arch.json) |
-| FLEURS-12 and Kathbath: cross-architecture pairs and three-system fusion | [Two- and three-system results](../results/stage2_fleurs_kb_cross_arch_3way.json) |
-
-The Common Voice zero-shot and grouped settings answer different questions. Reference-driven oracle values describe the available transcript space and are not deployable predictions.
+The main fit, the three grouped fits, three networks *within* a directional ensemble, and the three CV26 evaluation repeats are different objects. Whole and Phrase share their first-pass block scores; their second-pass heads make decisions at different granularities. Archived strict-boundary neural rows are not adaptive-model GPU results.

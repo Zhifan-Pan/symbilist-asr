@@ -1,0 +1,10 @@
+{
+  "relative_to": "Panel 2 outer frame, outline centreline",
+  "fork_inset_board_px": 6.5,
+  "y_relative_to_panel": [
+    114.699,
+    173.602,
+    232.5
+  ],
+  "source_board_export_svg_sha256": "fdf957b74f1d37333e01c98ad0312ffdd999f81445e6f69e70808e0852f7a73d"
+}

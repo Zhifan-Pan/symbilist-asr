@@ -27,3 +27,4 @@ __pycache__/
 *.out
 *.synctex.gz
 /manuscript/main.pdf
+*.so

@@ -1,0 +1,37 @@
+\begin{table}[t]
+\caption{Two-source fusion: language-macro error rates (\%).}\label{tab:main}
+\centering\footnotesize\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{FLEURS-12}} & \multicolumn{2}{c}{\textbf{Kathbath}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & WER$\downarrow$ & CER$\downarrow$ & WER$\downarrow$ & CER$\downarrow$\\\midrule
+\multicolumn{5}{@{}l}{\emph{Recognizers and text fusion}}\\
+OmniASR-CTC~\cite{omni2025} & 27.128 & 6.391 & 39.487 & 7.734\\
+MMS-1B~\cite{pratap2024mms} & 27.824 & 7.175 & 43.439 & 8.577\\
+Hystoc--ROVER~\cite{benes2024hystoc} & 27.433 & 8.226 & 40.274 & 10.306\\
+$N$-best e-ROVER~\cite{goel2004segmental} & 26.106 & 6.829 & 39.559 & 8.612\\
+WCN voting + $n$-grams & 23.066 & 7.718 & 36.887 & 9.571\\
+Block MBR + char LM & 22.810 & 5.943 & 37.425 & 7.336\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Matched CPU comparison (one fixed fit)}}\\
+Bidirectional Whole & 22.431 & 5.867 & 37.048 & 7.264\\
+\oursrow\SymBiList{} (ours) & \textbf{21.234} & \textbf{5.701} & \textbf{36.136} & \textbf{7.184}\\
+\quad$\Delta$ vs.\ Whole (pp) & $-1.198$ & $-0.166$ & $-0.912$ & $-0.080$\\
+\quad + CRC (0.06), historical refit & 21.314 & 5.695 & 36.168 & 7.171\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Generative correction and archived neural rescoring}}\\
+Qwen3-8B zero-shot GER & 25.907 & 8.971 & 37.204 & 7.303\\
+Qwen3-1.7B LoRA GER & 25.181 & 9.677 & 36.796 & 9.565\\
+Whole MBR + Qwen3-1.7B & 24.750 & 6.206 & 36.509 & 7.164\\
+Phrase MBR + Qwen3-1.7B & 24.177 & 6.053 & 35.715 & 7.026\\
+Whole + EuroLLM-1.7B & 22.400 & 5.856 & 37.190 & 7.274\\
+Strict phrase + EuroLLM-1.7B & 21.284 & 5.628 & 36.227 & 7.140\\
+Bidirectional Whole + Qwen3-1.7B & 22.339 & 5.891 & 36.401 & 7.181\\
+Strict phrase + Qwen3-1.7B & 21.018 & 5.588 & 35.273 & 6.988\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Reference oracles (strict partition)}}\\
+Whole oracle & 19.626 & 5.033 & 31.800 & 6.217\\
+Phrase oracle & 17.321 & 4.461 & 29.915 & 5.775\\
+\bottomrule\end{tabular*}
+\par\smallskip\raggedright\footnotesize Whole shares first-pass block scores with Phrase. The CRC row applies its threshold after a full-data refit; Fig.~\ref{fig:mechanism}c uses a separately trained and calibrated model. Neural phrase rows use cached strict boundaries.
+\end{table}

@@ -1,0 +1,35 @@
+{
+  "scope": "FLEURS official test; Omni anchor; first pass",
+  "selectable": {
+    "total_word_cells_dir1": 186050,
+    "quorum_cells_dir1": 135844,
+    "quorum_cell_frac": 0.7301478097285676,
+    "selectable_quorum_cells_dir1": 92835,
+    "selectable_frac_of_quorum": 0.6833941874503107,
+    "utts_with_selectable_quorum": 9550,
+    "mean_blocks_dir1": 13.441836418157378,
+    "H_whole_hyp_contained_frac": 1.0,
+    "H_whole_full_utt_contained_frac": 1.0
+  },
+  "hard": {
+    "total_word_cells_dir1": 186050,
+    "quorum_cells_dir1": 135844,
+    "quorum_cell_frac": 0.7301478097285676,
+    "selectable_quorum_cells_dir1": 0,
+    "selectable_frac_of_quorum": 0.0,
+    "utts_with_selectable_quorum": 0,
+    "mean_blocks_dir1": 3.8425188708509976,
+    "H_whole_hyp_contained_frac": 0.7398111242773528,
+    "H_whole_full_utt_contained_frac": 0.012511632716368525
+  },
+  "choices": {
+    "total_selectable_q_cells": 92835,
+    "minority_picks_cells": 685,
+    "utts_with_selectable_q": 9550,
+    "utts_with_minority_pick": 585,
+    "minority_pick_helps_utt": 421,
+    "minority_pick_hurts_utt": 109,
+    "minority_pick_ties_utt": 55,
+    "minority_pick_net_word_err_delta": -368
+  }
+}

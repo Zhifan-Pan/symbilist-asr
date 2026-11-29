@@ -1,28 +1,4 @@
-% IEEEtran's conference typography and compact fixed spacing, without stretching
-% the space adjacent to a heading, an equation or a top float to pad a column.
-\makeatletter
-\renewcommand{\section}{\@startsection{section}{1}{\z@}{1.36ex}{0.56ex}{\normalfont\normalsize\centering\scshape}}
-\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{1.00ex}{0.53ex}{\normalfont\normalsize\itshape}}
-\makeatother
-\setlength{\textfloatsep}{10pt}
-\setlength{\dbltextfloatsep}{11pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{5pt}%
-  \setlength{\belowdisplayskip}{5pt}%
-  \setlength{\abovedisplayshortskip}{0pt}%
-  \setlength{\belowdisplayshortskip}{5pt}%
-  \setlength{\parskip}{0pt}%
-}
-% NFSS restores a fixed baseline when fonts change. Set the elasticity only
-% as the paragraph is broken into lines; natural leading remains 12/9 pt.
-\newcommand{\PaperLeading}{%
-  \ifdim\baselineskip=12pt\relax
-    \baselineskip=12pt plus .35pt minus .10pt\relax
-  \else\ifdim\baselineskip=9pt\relax
-    \baselineskip=9pt plus .20pt minus .08pt\relax
-  \fi\fi}
-\AddToHook{para/end}{\PaperLeading}
-
+% IEEEtran controls the body, heading sizes, display skips, fonts and type area.
 % For this conference paper the last page ends in references. balance.sty
 % gathers that page in reading order. Its usual bottom vfil equalizes *boxes*
 % but can leave the *last baselines* a line apart. Split the gathered list

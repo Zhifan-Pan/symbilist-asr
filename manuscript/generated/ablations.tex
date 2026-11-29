@@ -1,0 +1,34 @@
+\begin{table}[t]
+\caption{Ablation study on two-source fusion (\%). $\checkmark$ = enabled; --- = disabled; P2 = learned Pass~2; \textsuperscript{*}strict $\tau{=}1.0$ control.}\label{tab:ablation}
+\centering\footnotesize\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccccc@{}}\toprule
+\multicolumn{5}{@{}l}{\emph{(a) Modules (one fixed fit)}} & \multicolumn{2}{c}{\textbf{FLEURS-12}} & \multicolumn{2}{c}{\textbf{Kathbath}}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Variant} & Omni & MMS & P2 & Ctx & WER$\downarrow$ & CER$\downarrow$ & WER$\downarrow$ & CER$\downarrow$\\\midrule
+\oursrow\SymBiList{} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{21.234} & \textbf{5.701} & \textbf{36.136} & \textbf{7.184}\\
+Omni anchor & $\checkmark$ & --- & --- & $\checkmark$ & 22.118 & 5.829 & 36.268 & 7.300\\
+MMS anchor & --- & $\checkmark$ & --- & $\checkmark$ & 21.657 & 6.050 & 36.299 & 7.417\\
+Risk rule & $\checkmark$ & $\checkmark$ & --- & $\checkmark$ & 21.901 & 5.817 & 36.180 & 7.224\\
+No context & $\checkmark$ & $\checkmark$ & $\checkmark$ & --- & 21.271 & 5.721 & 36.168 & 7.210\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(b) Partition controls (one fixed fit); historical controls marked *}}\\
+\multicolumn{5}{@{}l}{Strict agreement ($\tau{=}1.0$)} & 21.421 & 5.643 & 36.350 & 7.168\\
+\multicolumn{5}{@{}l}{Random-$Q_{\mathrm{var}}$ partition} & 21.736 & 5.775 & 36.602 & 7.274\\
+\multicolumn{5}{@{}l}{Fixed-$L{=}3$ partition} & 21.252 & 5.722 & 36.071 & 7.200\\
+\multicolumn{5}{@{}l}{Shifted boundaries ($\pm2$ cells)} & 21.353 & 5.705 & 36.198 & 7.201\\
+\multicolumn{5}{@{}l}{Word-slot partition\textsuperscript{*}} & 21.325 & 6.102 & 35.982 & 7.652\\
+\multicolumn{5}{@{}l}{\SymBiPhrase{} HGB ranker\textsuperscript{*}} & 21.488 & 5.664 & 36.565 & 7.225\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{(c) Matched boundary comparison: three-fit means}}\\
+\multicolumn{5}{@{}l}{Fixed-$L{=}3$} & 21.266 & 5.717 & 36.095 & 7.196\\
+\multicolumn{5}{@{}l}{Adaptive} & 21.239 & 5.694 & 36.096 & 7.181\\
+\midrule
+\textbf{(d) Output\textsuperscript{*}} & List & \multicolumn{2}{c}{$n$-gram} & 1.7B & WER$\downarrow$ & CER$\downarrow$ & WER$\downarrow$ & CER$\downarrow$\\\midrule
+Whole & 1 & \multicolumn{2}{c}{$\checkmark$} & --- & 23.652 & 6.075 & 38.571 & 7.472\\
+Phrase & 1 & \multicolumn{2}{c}{$\checkmark$} & --- & 22.343 & 5.802 & 37.564 & 7.318\\
+\multicolumn{5}{@{}l}{\quad\emph{$\Delta$ ($N{=}1$ Phrase vs.\ Whole)}} & $-1.309$ & $-0.273$ & $-1.007$ & $-0.154$\\
+Whole & Full & \multicolumn{2}{c}{---} & --- & 24.620 & 6.282 & 39.118 & 7.746\\
+Phrase & Full & \multicolumn{2}{c}{---} & --- & 24.623 & 6.294 & 38.977 & 7.732\\
+Phrase & Full & \multicolumn{2}{c}{---} & $\checkmark$ & 22.463 & 5.844 & 35.534 & 6.997\\
+\bottomrule\end{tabular*}
+\end{table}

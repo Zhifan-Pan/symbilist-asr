@@ -1,0 +1,9 @@
+{
+  "alpha": 0.06,
+  "lambda_hat": 12.576546915071495,
+  "grid_index": 189,
+  "grid_count": 202,
+  "number_of_groups": 50,
+  "calibration_recordings": 1359,
+  "post_calibration_refit": false
+}

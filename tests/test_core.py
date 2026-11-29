@@ -20,6 +20,9 @@ from agree_phrase_asr.align import (
 from agree_phrase_asr.partition import (
     agreement_partition,
     soft_agreement_partition,
+    adaptive_agreement_partition,
+    reliability_soft_partition,
+    is_whitespace_split_hazard,
     fixed_partition,
     random_length_matched_partition,
     random_varcount_matched_partition,
@@ -75,8 +78,50 @@ def test_all_partitions_preserve_whole_containment():
             soft_agreement_partition(b, tau=0.85, mode="min_source"),
             soft_agreement_partition(b, tau=0.85, mode="mean_source"),
             soft_agreement_partition(b, tau=1.0, mode="greedy_agree"),
+            adaptive_agreement_partition(b, tau=0.50, l_max=5, tau_sub=0.10, morph_safe=True),
+            reliability_soft_partition(b, w1=0.5, w2=0.5, tau=0.65, morph_safe=True),
+            reliability_soft_partition(b, w1=0.99, w2=0.01, tau=0.65, morph_safe=True),
         ]:
             validate_partition(b, part)
+
+
+def test_adaptive_partition_protects_whitespace_split_merge():
+    r1 = {
+        "hypotheses": ["za a sanya shi zuwa", "za a sanya shi gida"],
+        "greedy_index": 0,
+        "exact_ctc_logprobs": [-1.0, -3.0],
+    }
+    r2 = {
+        "hypotheses": ["za a sanya shi zuwa", "za a sanyashi zuwa"],
+        "greedy_index": 0,
+        "exact_ctc_logprobs": [-1.0, -1.8],
+    }
+    b = build_projection_bundle(r1, r2, anchor_idx=0)
+    # Word cells 5 ("sanya") and 7 ("shi") participate in the "sanya shi" / "sanyashi" split-merge
+    assert is_whitespace_split_hazard(b, 5)
+    assert is_whitespace_split_hazard(b, 7)
+    part = adaptive_agreement_partition(b, tau=0.50, l_max=5, tau_sub=0.10, morph_safe=True)
+    validate_partition(b, part)
+    # Neither cell 5 nor cell 7 may be cut into an isolated singleton block
+    assert (5, 6) not in part and (7, 8) not in part
+
+
+def test_reliability_partition_isolates_collapsed_source():
+    r1 = {
+        "hypotheses": ["alpha beta gamma delta", "alpha beta gamma epsilon"],
+        "greedy_index": 0,
+        "exact_ctc_logprobs": [-1.0, -3.5],
+    }
+    r2 = {
+        "hypotheses": ["zzz zzz zzz zzz zzz zzz"],
+        "greedy_index": 0,
+        "exact_ctc_logprobs": [-2.0],
+    }
+    b = build_projection_bundle(r1, r2, anchor_idx=0)
+    # Under extreme skew (w1=0.99, w2=0.01), r1's internal unanimous words ("alpha", "beta", "gamma") stay anchored!
+    part_rel = reliability_soft_partition(b, w1=0.99, w2=0.01, tau=0.65, morph_safe=True)
+    validate_partition(b, part_rel)
+    assert (1, 2) in part_rel and (3, 4) in part_rel and (5, 6) in part_rel
 
 
 def test_agreement_phrase_space_admits_novel_recombination():

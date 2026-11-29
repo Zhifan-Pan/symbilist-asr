@@ -1,0 +1,9 @@
+3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
+Linux-6.8.0-136-generic-x86_64-with-glibc2.35
+matplotlib 3.10.9
+numpy 2.2.6
+PyMuPDF 1.28.2
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026) kpathsea version 6.4.2 Copyright 2026 Han The Thanh (pdfTeX) et al.
+Latexmk, John Collins, 9 March 2026. Version 4.88
+BibTeX 0.99e (TeX Live 2026) kpathsea version 6.4.2 Copyright 2026 Oren Patashnik.
+pdfinfo version 22.02.0

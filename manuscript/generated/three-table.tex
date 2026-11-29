@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Three-source fusion with OmniASR, MMS and Whisper (\%). Bold compares Whole and the three discrete agreement rules.}\label{tab:threeway}
+\centering\footnotesize\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{FLEURS-12}} & \multicolumn{2}{c}{\textbf{Kathbath}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & WER$\downarrow$ & CER$\downarrow$ & WER$\downarrow$ & CER$\downarrow$\\\midrule
+Bidirectional Whole & 21.842 & 5.739 & 37.229 & 7.314\\
+3/3 unanimity & 21.226 & 5.620 & 36.926 & 7.381\\
+2/3 majority, hard lock & 20.703 & 5.573 & 36.424 & \textbf{7.283}\\
+\oursrow 2/3 majority, selectable & \textbf{20.623} & \textbf{5.546} & \textbf{36.349} & 7.301\\
+\quad$\Delta$ vs.\ Whole (pp) & $-1.219$ & $-0.193$ & $-0.880$ & $-0.014$\\
+\midrule
+Mass-soft, $\tau{=}0.65$ (separate fit) & 20.642 & 5.567 & 36.338 & 7.341\\
+\bottomrule\end{tabular*}
+\end{table}

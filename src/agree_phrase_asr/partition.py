@@ -6,8 +6,9 @@ that every original list member is exactly reconstructible (H_whole subseteq H_p
 from __future__ import annotations
 
 import hashlib
+import math
 import numpy as np
-from .align import flatten_cells
+from .align import flatten_cells, lev_dist
 
 
 def validate_partition(bundle: dict, ranges: list[tuple[int, int]]) -> None:
@@ -151,3 +152,161 @@ def shifted_agreement_partition(bundle: dict, uid: str, seed: int, shift: int = 
         new_cuts.add(nc)
     pts = [0, *sorted(new_cuts), n]
     return list(zip(pts[:-1], pts[1:]))
+
+
+def _cell_consensus_masses(bundle: dict) -> dict[int, tuple[float, float]]:
+    """Return {odd_word_cell_idx: (m1, m2)} consensus mass matching each anchor word cell."""
+    cells = bundle["cells"]
+    proj = bundle["proj"]
+    p1 = bundle["p1"]
+    p2 = bundle["p2"]
+    return {
+        i: (
+            sum(w for h, w in p1.items() if proj[h][i] == cells[i]),
+            sum(w for h, w in p2.items() if proj[h][i] == cells[i]),
+        )
+        for i in range(1, len(cells), 2)
+    }
+
+
+def is_whitespace_split_hazard(bundle: dict, cell_i: int, min_mass: float = 0.05) -> bool:
+    """Detect whether cutting at odd word cell_i would split a space/compound merge-split pair."""
+    cells = bundle["cells"]
+    proj = bundle["proj"]
+    p1, p2 = bundle["p1"], bundle["p2"]
+    n = len(cells)
+    c_i = cells[cell_i]
+    for h, z in proj.items():
+        if max(p1.get(h, 0.0), p2.get(h, 0.0)) < min_mass:
+            continue
+        if (
+            z[cell_i] == c_i
+            and (cell_i - 1 < 0 or z[cell_i - 1] == ())
+            and (cell_i + 1 >= n or z[cell_i + 1] == ())
+        ):
+            continue
+        for a, b in ((max(0, cell_i - 2), min(n, cell_i + 2)), (max(0, cell_i - 1), min(n, cell_i + 3))):
+            anc_toks = flatten_cells(cells[a:b])
+            hyp_toks = flatten_cells(z[a:b])
+            if anc_toks != hyp_toks:
+                anc_chr = "".join(anc_toks)
+                hyp_chr = "".join(hyp_toks)
+                if anc_chr and hyp_chr:
+                    if anc_chr == hyp_chr:
+                        return True
+                    if abs(len(anc_toks) - len(hyp_toks)) >= 1 and lev_dist(anc_chr, hyp_chr) <= 1 and len(anc_chr) >= 4:
+                        return True
+    return False
+
+
+def adaptive_agreement_partition(
+    bundle: dict,
+    tau: float = 0.50,
+    l_max: int = 5,
+    tau_sub: float = 0.10,
+    morph_safe: bool = True,
+) -> list[tuple[int, int]]:
+    """Adaptive confidence-weighted agreement partition with morph-safe long-block refinement.
+
+    1. Primary cuts at odd anchor word cells with geometric consensus sqrt(m1*m2) >= tau
+       (excluding whitespace/compound split-merge hazards when morph_safe=True).
+    2. Recursive refinement of any remaining span with (hi - lo) > l_max at the highest-consensus
+       non-hazard internal word cell (>= tau_sub), falling back to the nearest non-hazard internal cut.
+    Strictly preserves H_whole subseteq H_adapt.
+    """
+    cells = bundle["cells"]
+    n = len(cells)
+    masses = _cell_consensus_masses(bundle)
+
+    def cell_score(i: int) -> float:
+        m1, m2 = masses[i]
+        return math.sqrt(max(0.0, m1 * m2)) + 0.05 * 0.5 * (m1 + m2)
+
+    primary, lo = [], 0
+    for i in range(1, n, 2):
+        m1, m2 = masses[i]
+        if math.sqrt(max(0.0, m1 * m2)) >= tau - 1e-12:
+            if morph_safe and is_whitespace_split_hazard(bundle, i):
+                continue
+            if i > lo:
+                primary.append((lo, i))
+            primary.append((i, i + 1))
+            lo = i + 1
+    if lo < n:
+        primary.append((lo, n))
+
+    def refine(a: int, b: int) -> list[tuple[int, int]]:
+        if b - a <= l_max:
+            return [(a, b)]
+        mid = 0.5 * (a + b)
+        cands = []
+        for i in range(a, b):
+            if i % 2 == 1 and not (i == a and i + 1 == b):
+                if morph_safe and is_whitespace_split_hazard(bundle, i):
+                    continue
+                sc = cell_score(i)
+                if sc >= tau_sub - 1e-12:
+                    cands.append((sc - 0.02 * abs(i - mid) / max(1.0, b - a), i))
+        if cands:
+            _, best_i = max(cands)
+            out = []
+            if best_i > a:
+                out.extend(refine(a, best_i))
+            out.append((best_i, best_i + 1))
+            if best_i + 1 < b:
+                out.extend(refine(best_i + 1, b))
+            return out
+        best_cut, best_key = None, (-1e9, -1e9)
+        for cut in range(a + 1, b):
+            if morph_safe and any(
+                0 <= ci < n and ci % 2 == 1 and is_whitespace_split_hazard(bundle, ci)
+                for ci in (cut - 1, cut)
+            ):
+                continue
+            sc = cell_score(cut) if cut % 2 == 1 else 0.5 * sum(masses.get(cut - 1, (0.0, 0.0)))
+            key = (-abs(cut - mid), sc)
+            if key > best_key:
+                best_key, best_cut = key, cut
+        if best_cut is not None:
+            return refine(a, best_cut) + refine(best_cut, b)
+        return [(a, b)]
+
+    final: list[tuple[int, int]] = []
+    for a, b in primary:
+        final.extend(refine(a, b))
+    return final
+
+
+def reliability_soft_partition(
+    bundle: dict,
+    w1: float = 0.5,
+    w2: float = 0.5,
+    tau: float = 0.65,
+    morph_safe: bool = True,
+) -> list[tuple[int, int]]:
+    """Source-reliability-weighted soft agreement partition for balanced or asymmetric pairs.
+
+    Blends weighted geometric consensus (when balanced, b=2*min(w1,w2) -> 1) with weighted
+    arithmetic consensus (when skewed, b -> 0) so a collapsed source cannot shatter a strong
+    source's anchors. Strictly guarantees H_whole subseteq H_rel.
+    """
+    cells = bundle["cells"]
+    n = len(cells)
+    masses = _cell_consensus_masses(bundle)
+    balance = 2.0 * min(w1, w2)
+    ranges, lo = [], 0
+    for i in range(1, n, 2):
+        m1, m2 = masses[i]
+        s_arith = w1 * m1 + w2 * m2
+        s_geom = (max(0.0, m1) ** w1) * (max(0.0, m2) ** w2) if (m1 > 0 and m2 > 0) else 0.0
+        score = balance * s_geom + (1.0 - balance) * s_arith
+        if score >= tau - 1e-12:
+            if morph_safe and is_whitespace_split_hazard(bundle, i):
+                continue
+            if i > lo:
+                ranges.append((lo, i))
+            ranges.append((i, i + 1))
+            lo = i + 1
+    if lo < n:
+        ranges.append((lo, n))
+    return ranges

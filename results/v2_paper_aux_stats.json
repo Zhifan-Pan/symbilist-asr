@@ -1,0 +1,35 @@
+{
+  "novel_anatomy_fleurs12": {
+    "novel_utts": 4767,
+    "total_utts": 9671,
+    "novel_word_errors_saved": 2237,
+    "total_word_errors_saved": 2243,
+    "novel_share_pct": 99.73,
+    "avg_var_blocks_omni": 5.01
+  },
+  "amharic_and_regret_v2": {
+    "Omni_anchor_WER": 32.018,
+    "MMS_anchor_WER": 22.303,
+    "Whole_WER": 23.015,
+    "Bidir_v2_WER": 22.314,
+    "max_regret_Omni": 9.715,
+    "max_regret_MMS": 2.285,
+    "max_regret_v2": 0.484
+  },
+  "ablation_no_context_24d_v2": {
+    "FLEURS12": {
+      "WER": 21.2712,
+      "CER": 5.7208
+    },
+    "Kathbath": {
+      "WER": 36.1679,
+      "CER": 7.2105
+    }
+  },
+  "single_thread_cpu_latency_v2": {
+    "n_clips": 490,
+    "mean_ms_per_utt": 23.11,
+    "p50_ms_per_utt": 20.04,
+    "p95_ms_per_utt": 46.03
+  }
+}
