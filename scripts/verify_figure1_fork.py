@@ -9,13 +9,13 @@ def locate(page,standalone=False):
     if standalone:
         bounds=page.rect
     else:
-        candidates=[d['rect'] for d in paths if d['rect'].width>500 and d['rect'].height>0 and abs(d['rect'].width/d['rect'].height-2048/648)<.005]
+        candidates=[d['rect'] for d in paths if d['rect'].width>500 and d['rect'].height>0 and abs(d['rect'].width/d['rect'].height-2048/636)<.005]
         assert len(candidates)==1,'Could not uniquely locate the wide Figure 1 on page 2'
         bounds=candidates[0]
     scale=bounds.width/2048
     def rel(pt):return ((pt.x-bounds.x0)/scale,(pt.y-bounds.y0)/scale)
     def rgb(d):return tuple(round(c*255) for c in d['color']) if d.get('color') else ()
-    frames=sorted([d['rect'] for d in paths if rgb(d)==(189,202,224) and 380<d['rect'].width/scale<600 and 310<d['rect'].height/scale<326],key=lambda z:z.x0)
+    frames=sorted([d['rect'] for d in paths if rgb(d)==(189,202,224) and 380<d['rect'].width/scale<600 and abs(d['rect'].height/scale-296)<.1],key=lambda z:z.x0)
     assert len(frames)==4,'Expected four stage frames in Figure 1a'
     left,top=rel(frames[1].tl)
     segments=[]

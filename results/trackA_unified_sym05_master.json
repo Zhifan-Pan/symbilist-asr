@@ -1788,5 +1788,57 @@
         }
       }
     }
+  },
+  "paired_bootstrap_FLEURS12": {
+    "ZeroTrain_Phrase1.7B_vs_ZeroTrain_Whole1.7B": {
+      "within_lang_prompt": {
+        "delta_WER_CI": [
+          -0.7512306440789195,
+          -0.3816723973200376
+        ],
+        "delta_CER_CI": [
+          -0.21291946437641235,
+          -0.1026890909134342
+        ]
+      }
+    },
+    "SymBiList_1.7B_vs_Whole_Sym_1.7B": {
+      "within_lang_prompt": {
+        "delta_WER_CI": [
+          -1.4321846981756277,
+          -1.2078292450173584
+        ],
+        "delta_CER_CI": [
+          -0.3649928216780642,
+          -0.24614076263328283
+        ]
+      }
+    }
+  },
+  "paired_bootstrap_Kathbath40spk": {
+    "ZeroTrain_Phrase1.7B_vs_ZeroTrain_Whole1.7B": {
+      "speaker40_cluster": {
+        "delta_WER_CI": [
+          -0.9933604536937883,
+          -0.6027865288317094
+        ],
+        "delta_CER_CI": [
+          -0.19857189920286572,
+          -0.08204602240698171
+        ]
+      }
+    },
+    "SymBiList_1.7B_vs_Whole_Sym_1.7B": {
+      "speaker40_cluster": {
+        "delta_WER_CI": [
+          -1.373787219876165,
+          -0.8794448659575148
+        ],
+        "delta_CER_CI": [
+          -0.24080619267912048,
+          -0.14847030910807593
+        ]
+      }
+    }
   }
 }

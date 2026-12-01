@@ -1,28 +1,29 @@
 \begin{table}[t]
-\caption{CV26-7: zero-shot transfer and target-adapted fusion. Adapted rows average three grouped five-fold evaluations (\%).}\label{tab:cv26}
-\centering\footnotesize\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{2pt}
+\caption{Cross-architecture fusion on CV26-7 (OmniASR-CTC + Whisper-AED, \%; adapted rows average three 5-fold speaker-grouped splits).}\label{tab:cv26}
+\centering\footnotesize\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}\toprule
 \textbf{Method} & \textbf{WER$\downarrow$} & \textbf{CER$\downarrow$}\\\midrule
-\multicolumn{3}{@{}l}{\emph{Zero-shot transfer (no target labels or target $n$-grams)}}\\
+\multicolumn{3}{@{}l}{\emph{Zero-shot transfer (no target labels or $n$-grams)}}\\
 OmniASR-CTC & 18.047 & 6.031\\
 Whisper-AED & 31.362 & 15.175\\
 Qwen3-8B GER & 15.724 & 5.633\\
 Omni-anchored Whole & 15.873 & 5.575\\
 \SymBiList{} & 15.993 & 5.622\\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Target adaptation: CPU}}\\
+\multicolumn{3}{@{}l}{\emph{Target adaptation (lightweight, no LLM)}}\\
 Unweighted bidirectional Whole & 13.484 & 4.822\\
-Unweighted phrase & 13.662 & 4.862\\
-Rel. dedicated Whole & 13.016 & 4.814\\
+Unweighted \SymBiList{} & 13.662 & 4.862\\
+Rel. dedicated Whole & 13.016 & \textbf{4.814}\\
 Rel. bidirectional Whole & 12.966 & 4.863\\
-\oursrow Rel. \SymBiList{} (ours) & \textbf{12.790} & 4.831\\
-\quad$\Delta$ vs.\ rel. bidir. Whole (pp) & $-0.176$ & $-0.032$\\
+\oursrow Rel. \SymBiList{} (ours) & \textbf{12.790}\sig{} & 4.831\\
+\quad\emph{$\Delta$ vs.\ Rel.\ Bidir.\ Whole (pp)} & $-0.176$ & $-0.032$\\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Target adaptation: Qwen3-1.7B}}\\
+\multicolumn{3}{@{}l}{\emph{Target adaptation (+ Qwen3-1.7B)}}\\
 Unweighted bidirectional Whole & 13.323 & 4.831\\
 Rel. dedicated Whole & 12.906 & 4.921\\
-Rel. bidirectional Whole & 12.801 & 4.729\\
-\oursrow Rel. \SymBiList{} (ours) & \textbf{12.641} & 4.719\\
-\quad$\Delta$ vs.\ rel. bidir. Whole (pp) & $-0.159$ & $-0.011$\\
+Rel. bidirectional Whole & 12.801 & 4.730\\
+\oursrow Rel. \SymBiList{} (ours) & \textbf{12.641}\sig{} & \textbf{4.719}\\
+\quad\emph{$\Delta$ vs.\ Rel.\ Bidir.\ Whole (pp)} & $-0.159$ & $-0.011$\\
 \bottomrule\end{tabular*}
+\par\smallskip\raggedright\footnotesize Bold: best within each block. \sig{} Statistically significant WER improvement over matched Rel.\ Bidir.\ Whole (paired bootstrap, $p{<}0.05$); the CER differences are not significant.
 \end{table}

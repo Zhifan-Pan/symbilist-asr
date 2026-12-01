@@ -2,6 +2,8 @@
 
 Run `bash scripts/build_paper.sh` from the repository. Set `PYTHON=/path/to/python` if multiple interpreters are installed. Dependencies: Python 3, NumPy, matplotlib, PyMuPDF, pdfLaTeX, BibTeX, latexmk, Poppler and the LaTeX packages declared in the manuscript. The included IEEEtran class/style and the Figure 1 vector are used as supplied. The build regenerates [the tables](../scripts/render_evidence.py) and [Figure 2](../scripts/generate_figures.py), checks numerical statements and checks the embedded Figure 1 fork. The exact-byte build receipt applies to the recorded software and font versions; other versions can generate a visually identical PDF with a different hash.
 
+To check the complete public file set after building, run `sha256sum --check SHA256SUMS`. The compiled paper is listed as `paper/main.pdf`. To regenerate the outlined Figure 1 PDF separately from the [Pixso SVG](../manuscript/figures/symbilist_overview.svg), install CairoSVG and PyMuPDF and run `python scripts/render_figure1.py`.
+
 ## Model interface
 
 The public release includes the adaptive-boundary and ranking implementation from the research runs. [adaptive.py](../src/agree_phrase_asr/adaptive.py) preserves the mathematical functions from those runs without machine-specific data launchers. [Source map](adaptive_source_map.json). The list dictionary and the alignment, block-feature and scoring interfaces are described in [align.py](../src/agree_phrase_asr/align.py), [features.py](../src/agree_phrase_asr/features.py) and [eval.py](../src/agree_phrase_asr/eval.py).
